@@ -6,6 +6,7 @@ theme = "bricoleering-theme"
 [params]
     mode = "light"
     tagline = "Engineer by day, bricoleur by night"
+    cloudflareAnalyticsToken = "8a3fff43fe534309b50e275fced0ec86"
 
 [[params.social]]
 name = "GitHub"
