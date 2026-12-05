@@ -1,9 +1,47 @@
 <footer>
   <p class="copy">&copy; Florian | {{ now | time.Format "2006" }}</p>
-  <a href="#" style="all:revert"><img src="{{ "img/konijn-zwart.png" | relURL }}" class="logo" alt="Konijn!"></a>
+  <div class="logo-wrap email-reveal" id="emailReveal">
+    <button type="button" class="email-trigger" data-user="hello" data-domain="bricoleering.com" aria-label="Toon e-mailadres">
+      <img src="{{ "img/konijn-zwart.png" | relURL }}" class="logo" alt="Konijn!">
+      <span class="email-badge" aria-hidden="true">
+        <span class="email-badge-bg"></span>
+        <span class="email-label">Contact?</span>
+      </span>
+    </button>
+    <a class="email-tooltip" id="emailLink" role="status" aria-live="polite">hello@bricoleering.com</a>
+  </div>
   <p class="acc">Bricoleered with <a href="https://gohugo.io">Hugo</a> + <a href="https://github.com/athul/archie">Archie</a></p>
 
 </footer>
+<script>
+(function () {
+  var wrap = document.getElementById("emailReveal");
+  if (!wrap) return;
+  var trigger = wrap.querySelector(".email-trigger");
+  var link = document.getElementById("emailLink");
+  var email = trigger.dataset.user + "@" + trigger.dataset.domain;
+  link.href = "mailto:" + email;
+  var defaultText = link.textContent;
+  var resetTimer;
+  trigger.addEventListener("click", function () {
+    wrap.classList.add("show-tooltip");
+    clearTimeout(resetTimer);
+    resetTimer = setTimeout(function () {
+      wrap.classList.remove("show-tooltip");
+    }, 4000);
+  });
+  link.addEventListener("click", function () {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(email).then(function () {
+        link.textContent = "gekopieerd ✓";
+        setTimeout(function () {
+          link.textContent = defaultText;
+        }, 1800);
+      }).catch(function () {});
+    }
+  });
+})();
+</script>
 {{ if not hugo.IsServer }}
 {{ template "_internal/google_analytics.html" . }}
 {{ with .Site.Params.cloudflareAnalyticsToken }}

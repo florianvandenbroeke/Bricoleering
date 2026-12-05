@@ -412,6 +412,105 @@ footer a {
   align-items: center;
   border-bottom: none;
 }
+
+.email-reveal {
+  font: inherit;
+}
+
+.email-trigger {
+  border: none;
+  background: none;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  cursor: pointer;
+  display: block;
+}
+
+.email-badge {
+  position: absolute;
+  bottom: 0px;
+  right: -8px;
+  width: 15px;
+  height: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--textcolor);
+}
+
+.email-badge-bg {
+  position: absolute;
+  inset: 0;
+  background: var(--maincolor);
+  border-radius: 50%;
+  transform: scale(1);
+  transition: transform 250ms ease;
+}
+
+.email-label {
+  position: relative;
+  width: 64px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(0, 0);
+  transition: opacity 150ms ease, transform 250ms ease;
+}
+
+.email-reveal:hover .email-badge-bg,
+.email-reveal:focus-within .email-badge-bg,
+.email-reveal.show-tooltip .email-badge-bg {
+  transform: translate(-15.5px, -19.5px) scale(5.3333);
+}
+
+.email-reveal:hover .email-label,
+.email-reveal:focus-within .email-label,
+.email-reveal.show-tooltip .email-label {
+  opacity: 1;
+  transition: opacity 150ms ease 120ms, transform 250ms ease;
+  transform: translate(-15.5px, -19.5px);
+}
+
+.email-reveal .email-tooltip {
+  position: absolute;
+  bottom: calc(100% + 0.6em);
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  white-space: nowrap;
+  background: var(--textcolor);
+  color: white;
+  border-bottom: none;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  font-size: 0.75rem;
+  padding: 0.35em 0.6em;
+  border-radius: 4px;
+  opacity: 0;
+  pointer-events: none;
+  cursor: pointer;
+  transition: opacity 150ms ease, transform 150ms ease;
+}
+
+.email-reveal .email-tooltip::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 5px solid transparent;
+  border-top-color: var(--textcolor);
+}
+
+.email-reveal:hover .email-tooltip,
+.email-reveal:focus-within .email-tooltip,
+.email-reveal.show-tooltip .email-tooltip {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
 .border {
   margin-left: 0.5rem;
   margin-right: 0.5rem;
